@@ -559,6 +559,18 @@
         line-height: 1.9;
       }
 
+
+      /* ---------- macro snapshot ---------- */
+      .macro-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin: 14px 0; }
+      .macro-card { background: var(--card); border: 1px solid var(--rule); border-radius: 6px; padding: 14px 16px; }
+      .macro-card .m-label { font-size: 13px; font-weight: 700; letter-spacing: 0.08em; color: var(--ink-2); margin: 0 0 2px; }
+      .macro-card .m-value { font-family: var(--serif); font-size: 26px; font-weight: 900; line-height: 1.25; margin: 0; }
+      .macro-card .m-sub { font-size: 13.5px; line-height: 1.7; color: var(--ink-2); margin: 4px 0 0; }
+      .macro-card .m-src { font-size: 12px; color: var(--ink-3); margin: 6px 0 0; }
+      .macro-legend { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 8px; }
+      .macro-legend .chip { cursor: default; }
+      @media (max-width: 560px) { .macro-grid { grid-template-columns: repeat(2, 1fr); } .macro-card .m-value { font-size: 22px; } }
+
       @media (max-width: 560px) {
         .jumpnav .inner { flex-wrap: wrap; overflow-x: visible; padding: 6px 12px; }
         .jumpnav .brand { border-right: none; margin-right: 0; }
@@ -589,6 +601,7 @@
         <a href="#markets">市场概览</a>
         <a href="#major">重大事件</a>
         <a href="#trend">逐日趋势</a>
+        <a href="#macro">宏观快照</a>
         <a href="#events">事件详情</a>
         <a href="#outlook">圣诞周后前瞻</a>
         <a href="#archive">往期回看</a>
@@ -1153,6 +1166,175 @@
           </div>
           <p class="tbl-note">趋势数据逐日积累，最多保留最近 30 个记录日；本期追加 12 月 25 日记录日、滚出 11 月 13 日，归一化基准改为 11 月 16 日 = 100。</p>
           <p class="src-note">数据来源：11 月 16 日至 12 月 25 日各记录日引自往期研究笔记所列来源；11 月 23 日日经休市沿用，11 月 26 日美债/美股休市沿用，12 月 25 日美欧港休市沿用 12 月 24 日；黄金、WTI 为约值/结算约值。</p>
+        </div>
+      </section>
+<section id="macro">
+        <h2 class="sec">美国宏观快照</h2>
+        <p class="sec-note">固定栏目 · 每周一更新 · 首期 2026 年 12 月 26 日 · 日频至 12 月 22 日、月频至 11 月、纳指至 12 月 24 日</p>
+        <p class="summary">一句话：物价和长端利率压不下来，就业先软了；纳指高点回落与利率冲高、政策转加息同期。</p>
+        <div class="macro-grid">
+          <div class="macro-card"><p class="m-label">纳斯达克指数</p><p class="m-value num">25,187</p><p class="m-sub">12 月 24 日 · 同比 <span class="num up">+8.4%</span> · 距 9 月月收盘 26,861 回落 <span class="num down">6.2%</span>（5 月月收盘 26,973 为年内最高，距其回落约 6.6%）</p><p class="m-src">iFinD · IXIC.GI 月收盘</p></div>
+          <div class="macro-card"><p class="m-label">10 年期美债收益率</p><p class="m-value num">5.02%</p><p class="m-sub">12 月 22 日 · 近 3 年 96 分位 · 同比 +85bp</p><p class="m-src">FRED · DGS10</p></div>
+          <div class="macro-card"><p class="m-label">CPI 同比</p><p class="m-value num">3.7%</p><p class="m-sub">11 月（未季调）· 年初 2.4% → 5 月 4.2% → 回落，二次抬头后仍高</p><p class="m-src">BLS · CUUR0000SA0</p></div>
+          <div class="macro-card"><p class="m-label">非农就业</p><p class="m-value num">−6 千人</p><p class="m-sub">11 月单月 · 近 12 个月合计仅 +76 万，就业熄火</p><p class="m-src">FRED · PAYEMS</p></div>
+          <div class="macro-card"><p class="m-label">联邦基金利率</p><p class="m-value num">3.88%</p><p class="m-sub">11 月月均 · 2026 年 5 月低点 3.63% 后，9–10 月转加息</p><p class="m-src">FRED · FEDFUNDS</p></div>
+          <div class="macro-card"><p class="m-label">WTI 原油</p><p class="m-value num">86.64 美元</p><p class="m-sub">12 月 22 日 · 同比 <span class="num up">+49%</span> · 9 月高点后 −10%；美国原油库存同比 −18.4%</p><p class="m-src">EIA · WTI 现货 / 原油库存</p></div>
+        </div>
+        <div class="card">
+          <h3 class="sub">纳指 × 10 年期美债收益率（2025 年 12 月 – 2026 年 12 月，月频）</h3>
+          <div class="macro-legend">
+            <span class="chip"><span class="dot" style="background:#59a14f"></span>纳斯达克（左轴，点）</span>
+            <span class="chip"><span class="dot" style="background:#17a2b8"></span>10 年期美债（右轴，月末值；12 月为 12 月 22 日）</span>
+          </div>
+          <div class="chart-wrap">
+<svg viewBox="0 0 780 400" role="img" aria-label="纳斯达克指数与10年期美债收益率2026年月频双轴图：纳指5月月收盘26,973点为年内最高，9月26,861点，12月24日25,187点，较9月回落6.2%；10年期美债12月22日5.02%，近3年96分位">
+<line x1="64" y1="336.0" x2="700" y2="336.0" stroke-width="1" style="stroke:var(--rule)"/>
+<text x="56" y="340.0" font-size="11" text-anchor="end" fill="#59a14f">21k</text>
+<line x1="64" y1="236.0" x2="700" y2="236.0" stroke-width="1" style="stroke:var(--rule)"/>
+<text x="56" y="240.0" font-size="11" text-anchor="end" fill="#59a14f">23k</text>
+<line x1="64" y1="136.0" x2="700" y2="136.0" stroke-width="1" style="stroke:var(--rule)"/>
+<text x="56" y="140.0" font-size="11" text-anchor="end" fill="#59a14f">25k</text>
+<line x1="64" y1="36.0" x2="700" y2="36.0" stroke-width="1" style="stroke:var(--rule)"/>
+<text x="56" y="40.0" font-size="11" text-anchor="end" fill="#59a14f">27k</text>
+<text x="708" y="340.0" font-size="11" fill="#17a2b8">4.0%</text>
+<text x="708" y="240.0" font-size="11" fill="#17a2b8">4.5%</text>
+<text x="708" y="140.0" font-size="11" fill="#17a2b8">5.0%</text>
+<text x="708" y="40.0" font-size="11" fill="#17a2b8">5.5%</text>
+<line x1="64" y1="336" x2="700" y2="336" stroke-width="1" style="stroke:var(--rule-strong)"/>
+<text x="64.0" y="358" font-size="10.5" text-anchor="middle" style="fill:var(--ink-2)">25年12月</text>
+<text x="117.0" y="358" font-size="10.5" text-anchor="middle" style="fill:var(--ink-2)">1月</text>
+<text x="170.0" y="358" font-size="10.5" text-anchor="middle" style="fill:var(--ink-2)">2月</text>
+<text x="223.0" y="358" font-size="10.5" text-anchor="middle" style="fill:var(--ink-2)">3月</text>
+<text x="276.0" y="358" font-size="10.5" text-anchor="middle" style="fill:var(--ink-2)">4月</text>
+<text x="329.0" y="358" font-size="10.5" text-anchor="middle" style="fill:var(--ink-2)">5月</text>
+<text x="382.0" y="358" font-size="10.5" text-anchor="middle" style="fill:var(--ink-2)">6月</text>
+<text x="435.0" y="358" font-size="10.5" text-anchor="middle" style="fill:var(--ink-2)">7月</text>
+<text x="488.0" y="358" font-size="10.5" text-anchor="middle" style="fill:var(--ink-2)">8月</text>
+<text x="541.0" y="358" font-size="10.5" text-anchor="middle" style="fill:var(--ink-2)">9月</text>
+<text x="594.0" y="358" font-size="10.5" text-anchor="middle" style="fill:var(--ink-2)">10月</text>
+<text x="647.0" y="358" font-size="10.5" text-anchor="middle" style="fill:var(--ink-2)">11月</text>
+<text x="700.0" y="358" font-size="10.5" text-anchor="middle" style="fill:var(--ink-2)">12月</text>
+<path d="M 64.0,300.0 L 117.0,284.0 L 170.0,342.0 L 223.0,276.0 L 276.0,256.0 L 329.0,246.0 L 382.0,248.0 L 435.0,186.0 L 488.0,186.0 L 541.0,78.0 L 594.0,148.0 L 647.0,150.0 L 700.0,132.0" fill="none" stroke="#17a2b8" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M 64.0,223.9 L 117.0,212.9 L 170.0,252.6 L 223.0,306.5 L 276.0,141.4 L 329.0,37.4 L 382.0,75.3 L 435.0,117.3 L 488.0,67.5 L 541.0,42.9 L 594.0,114.2 L 647.0,162.0 L 700.0,126.6" fill="none" stroke="#59a14f" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="64.0" cy="223.9" r="3" fill="#59a14f" stroke-width="1.2" style="stroke:var(--card)"/>
+<circle cx="64.0" cy="300.0" r="3" fill="#17a2b8" stroke-width="1.2" style="stroke:var(--card)"/>
+<circle cx="117.0" cy="212.9" r="3" fill="#59a14f" stroke-width="1.2" style="stroke:var(--card)"/>
+<circle cx="117.0" cy="284.0" r="3" fill="#17a2b8" stroke-width="1.2" style="stroke:var(--card)"/>
+<circle cx="170.0" cy="252.6" r="3" fill="#59a14f" stroke-width="1.2" style="stroke:var(--card)"/>
+<circle cx="170.0" cy="342.0" r="3" fill="#17a2b8" stroke-width="1.2" style="stroke:var(--card)"/>
+<circle cx="223.0" cy="306.5" r="3" fill="#59a14f" stroke-width="1.2" style="stroke:var(--card)"/>
+<circle cx="223.0" cy="276.0" r="3" fill="#17a2b8" stroke-width="1.2" style="stroke:var(--card)"/>
+<circle cx="276.0" cy="141.4" r="3" fill="#59a14f" stroke-width="1.2" style="stroke:var(--card)"/>
+<circle cx="276.0" cy="256.0" r="3" fill="#17a2b8" stroke-width="1.2" style="stroke:var(--card)"/>
+<circle cx="329.0" cy="37.4" r="3" fill="#59a14f" stroke-width="1.2" style="stroke:var(--card)"/>
+<circle cx="329.0" cy="246.0" r="3" fill="#17a2b8" stroke-width="1.2" style="stroke:var(--card)"/>
+<circle cx="382.0" cy="75.3" r="3" fill="#59a14f" stroke-width="1.2" style="stroke:var(--card)"/>
+<circle cx="382.0" cy="248.0" r="3" fill="#17a2b8" stroke-width="1.2" style="stroke:var(--card)"/>
+<circle cx="435.0" cy="117.3" r="3" fill="#59a14f" stroke-width="1.2" style="stroke:var(--card)"/>
+<circle cx="435.0" cy="186.0" r="3" fill="#17a2b8" stroke-width="1.2" style="stroke:var(--card)"/>
+<circle cx="488.0" cy="67.5" r="3" fill="#59a14f" stroke-width="1.2" style="stroke:var(--card)"/>
+<circle cx="488.0" cy="186.0" r="3" fill="#17a2b8" stroke-width="1.2" style="stroke:var(--card)"/>
+<circle cx="541.0" cy="42.9" r="3" fill="#59a14f" stroke-width="1.2" style="stroke:var(--card)"/>
+<circle cx="541.0" cy="78.0" r="3" fill="#17a2b8" stroke-width="1.2" style="stroke:var(--card)"/>
+<circle cx="594.0" cy="114.2" r="3" fill="#59a14f" stroke-width="1.2" style="stroke:var(--card)"/>
+<circle cx="594.0" cy="148.0" r="3" fill="#17a2b8" stroke-width="1.2" style="stroke:var(--card)"/>
+<circle cx="647.0" cy="162.0" r="3" fill="#59a14f" stroke-width="1.2" style="stroke:var(--card)"/>
+<circle cx="647.0" cy="150.0" r="3" fill="#17a2b8" stroke-width="1.2" style="stroke:var(--card)"/>
+<circle cx="700.0" cy="126.6" r="3" fill="#59a14f" stroke-width="1.2" style="stroke:var(--card)"/>
+<circle cx="700.0" cy="132.0" r="3" fill="#17a2b8" stroke-width="1.2" style="stroke:var(--card)"/>
+<circle cx="541.0" cy="42.9" r="4.5" fill="none" stroke="#59a14f" stroke-width="1.6"/>
+<text x="535.0" y="30.9" font-size="12" font-weight="700" text-anchor="end" fill="#59a14f">9月 26,861</text>
+<circle cx="700.0" cy="126.6" r="4.5" fill="none" stroke="#59a14f" stroke-width="1.6"/>
+<text x="700.0" y="146.6" font-size="12" font-weight="700" text-anchor="end" fill="#59a14f">12月24日 25,187</text>
+<circle cx="700.0" cy="132.0" r="4.5" fill="none" stroke="#17a2b8" stroke-width="1.6"/>
+<text x="700.0" y="122.0" font-size="12" font-weight="700" text-anchor="end" fill="#17a2b8">5.02%（12月22日）</text>
+</svg>
+          </div>
+          <p class="chart-note">纳指同比 +8.4%，但距 9 月月收盘 26,861 已回落 6.2%（5 月月收盘 26,973 为年内最高）；同期 10 年期美债冲至 5.02%（12 月 22 日，近 3 年 96 分位、同比 +85bp）、CPI 二次抬头后仍在 3.7%——今年涨幅已明显跑输通胀与长端利率的抬升，高点回落与利率冲高同期。</p>
+        </div>
+        <div class="card">
+          <h3 class="sub">美联储加降息 × 纳指（2024 年 1 月 – 2026 年 11 月，月频）</h3>
+          <div class="macro-legend">
+            <span class="chip"><span class="dot" style="background:#59a14f"></span>纳斯达克（左轴，月收盘）</span>
+            <span class="chip"><span class="dot" style="background:#e15759"></span>联邦基金利率（右轴，月均）</span>
+          </div>
+          <div class="chart-wrap">
+<svg viewBox="0 0 780 400" role="img" aria-label="联邦基金利率与纳斯达克指数2024年1月至2026年11月双轴图：联邦基金利率月均自5.33%降至2026年5月低点3.63%，9至10月转加息、11月3.88%；同期纳指升至2026年5月月收盘高点26,973点、9月26,861点后回落">
+<line x1="64" y1="336.0" x2="700" y2="336.0" stroke-width="1" style="stroke:var(--rule)"/>
+<text x="56" y="340.0" font-size="11" text-anchor="end" fill="#59a14f">14k</text>
+<line x1="64" y1="236.0" x2="700" y2="236.0" stroke-width="1" style="stroke:var(--rule)"/>
+<text x="56" y="240.0" font-size="11" text-anchor="end" fill="#59a14f">18k</text>
+<line x1="64" y1="136.0" x2="700" y2="136.0" stroke-width="1" style="stroke:var(--rule)"/>
+<text x="56" y="140.0" font-size="11" text-anchor="end" fill="#59a14f">22k</text>
+<line x1="64" y1="36.0" x2="700" y2="36.0" stroke-width="1" style="stroke:var(--rule)"/>
+<text x="56" y="40.0" font-size="11" text-anchor="end" fill="#59a14f">26k</text>
+<text x="708" y="340.0" font-size="11" fill="#e15759">3.5%</text>
+<text x="708" y="265.0" font-size="11" fill="#e15759">4.0%</text>
+<text x="708" y="190.0" font-size="11" fill="#e15759">4.5%</text>
+<text x="708" y="115.0" font-size="11" fill="#e15759">5.0%</text>
+<text x="708" y="40.0" font-size="11" fill="#e15759">5.5%</text>
+<line x1="64" y1="336" x2="700" y2="336" stroke-width="1" style="stroke:var(--rule-strong)"/>
+<text x="64.0" y="358" font-size="10.5" text-anchor="middle" style="fill:var(--ink-2)">24年1月</text>
+<text x="120.1" y="358" font-size="10.5" text-anchor="middle" style="fill:var(--ink-2)">4月</text>
+<text x="176.2" y="358" font-size="10.5" text-anchor="middle" style="fill:var(--ink-2)">7月</text>
+<text x="232.4" y="358" font-size="10.5" text-anchor="middle" style="fill:var(--ink-2)">10月</text>
+<text x="288.5" y="358" font-size="10.5" text-anchor="middle" style="fill:var(--ink-2)">25年1月</text>
+<text x="344.6" y="358" font-size="10.5" text-anchor="middle" style="fill:var(--ink-2)">4月</text>
+<text x="400.7" y="358" font-size="10.5" text-anchor="middle" style="fill:var(--ink-2)">7月</text>
+<text x="456.8" y="358" font-size="10.5" text-anchor="middle" style="fill:var(--ink-2)">10月</text>
+<text x="512.9" y="358" font-size="10.5" text-anchor="middle" style="fill:var(--ink-2)">26年1月</text>
+<text x="569.1" y="358" font-size="10.5" text-anchor="middle" style="fill:var(--ink-2)">4月</text>
+<text x="625.2" y="358" font-size="10.5" text-anchor="middle" style="fill:var(--ink-2)">7月</text>
+<text x="681.3" y="358" font-size="10.5" text-anchor="middle" style="fill:var(--ink-2)">10月</text>
+<path d="M 64.0,61.5 L 82.7,61.5 L 82.7,61.5 L 101.4,61.5 L 101.4,61.5 L 120.1,61.5 L 120.1,61.5 L 138.8,61.5 L 138.8,61.5 L 157.5,61.5 L 157.5,61.5 L 176.2,61.5 L 176.2,61.5 L 194.9,61.5 L 194.9,61.5 L 213.6,61.5 L 213.6,91.5 L 232.4,91.5 L 232.4,136.5 L 251.1,136.5 L 251.1,165.0 L 269.8,165.0 L 269.8,189.0 L 288.5,189.0 L 288.5,211.5 L 307.2,211.5 L 307.2,211.5 L 325.9,211.5 L 325.9,211.5 L 344.6,211.5 L 344.6,211.5 L 363.3,211.5 L 363.3,211.5 L 382.0,211.5 L 382.0,211.5 L 400.7,211.5 L 400.7,211.5 L 419.4,211.5 L 419.4,211.5 L 438.1,211.5 L 438.1,228.0 L 456.8,228.0 L 456.8,247.5 L 475.5,247.5 L 475.5,279.0 L 494.2,279.0 L 494.2,303.0 L 512.9,303.0 L 512.9,315.0 L 531.6,315.0 L 531.6,315.0 L 550.4,315.0 L 550.4,315.0 L 569.1,315.0 L 569.1,315.0 L 587.8,315.0 L 587.8,316.5 L 606.5,316.5 L 606.5,316.5 L 625.2,316.5 L 625.2,316.5 L 643.9,316.5 L 643.9,316.5 L 662.6,316.5 L 662.6,298.5 L 681.3,298.5 L 681.3,279.0 L 700.0,279.0 L 700.0,279.0" fill="none" stroke="#e15759" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M 64.0,306.9 L 82.7,283.7 L 101.4,276.5 L 120.1,294.6 L 138.8,267.6 L 157.5,242.7 L 176.2,246.0 L 194.9,243.2 L 213.6,231.3 L 232.4,233.6 L 251.1,205.5 L 269.8,203.2 L 288.5,195.3 L 307.2,214.8 L 325.9,253.5 L 344.6,249.8 L 363.3,208.2 L 382.0,176.8 L 400.7,157.9 L 419.4,149.6 L 438.1,119.5 L 456.8,92.9 L 475.5,101.9 L 494.2,105.0 L 512.9,99.5 L 531.6,119.3 L 550.4,146.2 L 569.1,63.7 L 587.8,11.7 L 606.5,30.7 L 625.2,51.7 L 643.9,26.7 L 662.6,14.5 L 681.3,50.1 L 700.0,74.0" fill="none" stroke="#59a14f" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="64.0" cy="306.9" r="3" fill="#59a14f" stroke-width="1.2" style="stroke:var(--card)"/>
+<circle cx="82.7" cy="283.7" r="3" fill="#59a14f" stroke-width="1.2" style="stroke:var(--card)"/>
+<circle cx="101.4" cy="276.5" r="3" fill="#59a14f" stroke-width="1.2" style="stroke:var(--card)"/>
+<circle cx="120.1" cy="294.6" r="3" fill="#59a14f" stroke-width="1.2" style="stroke:var(--card)"/>
+<circle cx="138.8" cy="267.6" r="3" fill="#59a14f" stroke-width="1.2" style="stroke:var(--card)"/>
+<circle cx="157.5" cy="242.7" r="3" fill="#59a14f" stroke-width="1.2" style="stroke:var(--card)"/>
+<circle cx="176.2" cy="246.0" r="3" fill="#59a14f" stroke-width="1.2" style="stroke:var(--card)"/>
+<circle cx="194.9" cy="243.2" r="3" fill="#59a14f" stroke-width="1.2" style="stroke:var(--card)"/>
+<circle cx="213.6" cy="231.3" r="3" fill="#59a14f" stroke-width="1.2" style="stroke:var(--card)"/>
+<circle cx="232.4" cy="233.6" r="3" fill="#59a14f" stroke-width="1.2" style="stroke:var(--card)"/>
+<circle cx="251.1" cy="205.5" r="3" fill="#59a14f" stroke-width="1.2" style="stroke:var(--card)"/>
+<circle cx="269.8" cy="203.2" r="3" fill="#59a14f" stroke-width="1.2" style="stroke:var(--card)"/>
+<circle cx="288.5" cy="195.3" r="3" fill="#59a14f" stroke-width="1.2" style="stroke:var(--card)"/>
+<circle cx="307.2" cy="214.8" r="3" fill="#59a14f" stroke-width="1.2" style="stroke:var(--card)"/>
+<circle cx="325.9" cy="253.5" r="3" fill="#59a14f" stroke-width="1.2" style="stroke:var(--card)"/>
+<circle cx="344.6" cy="249.8" r="3" fill="#59a14f" stroke-width="1.2" style="stroke:var(--card)"/>
+<circle cx="363.3" cy="208.2" r="3" fill="#59a14f" stroke-width="1.2" style="stroke:var(--card)"/>
+<circle cx="382.0" cy="176.8" r="3" fill="#59a14f" stroke-width="1.2" style="stroke:var(--card)"/>
+<circle cx="400.7" cy="157.9" r="3" fill="#59a14f" stroke-width="1.2" style="stroke:var(--card)"/>
+<circle cx="419.4" cy="149.6" r="3" fill="#59a14f" stroke-width="1.2" style="stroke:var(--card)"/>
+<circle cx="438.1" cy="119.5" r="3" fill="#59a14f" stroke-width="1.2" style="stroke:var(--card)"/>
+<circle cx="456.8" cy="92.9" r="3" fill="#59a14f" stroke-width="1.2" style="stroke:var(--card)"/>
+<circle cx="475.5" cy="101.9" r="3" fill="#59a14f" stroke-width="1.2" style="stroke:var(--card)"/>
+<circle cx="494.2" cy="105.0" r="3" fill="#59a14f" stroke-width="1.2" style="stroke:var(--card)"/>
+<circle cx="512.9" cy="99.5" r="3" fill="#59a14f" stroke-width="1.2" style="stroke:var(--card)"/>
+<circle cx="531.6" cy="119.3" r="3" fill="#59a14f" stroke-width="1.2" style="stroke:var(--card)"/>
+<circle cx="550.4" cy="146.2" r="3" fill="#59a14f" stroke-width="1.2" style="stroke:var(--card)"/>
+<circle cx="569.1" cy="63.7" r="3" fill="#59a14f" stroke-width="1.2" style="stroke:var(--card)"/>
+<circle cx="587.8" cy="11.7" r="3" fill="#59a14f" stroke-width="1.2" style="stroke:var(--card)"/>
+<circle cx="606.5" cy="30.7" r="3" fill="#59a14f" stroke-width="1.2" style="stroke:var(--card)"/>
+<circle cx="625.2" cy="51.7" r="3" fill="#59a14f" stroke-width="1.2" style="stroke:var(--card)"/>
+<circle cx="643.9" cy="26.7" r="3" fill="#59a14f" stroke-width="1.2" style="stroke:var(--card)"/>
+<circle cx="662.6" cy="14.5" r="3" fill="#59a14f" stroke-width="1.2" style="stroke:var(--card)"/>
+<circle cx="681.3" cy="50.1" r="3" fill="#59a14f" stroke-width="1.2" style="stroke:var(--card)"/>
+<circle cx="700.0" cy="74.0" r="3" fill="#59a14f" stroke-width="1.2" style="stroke:var(--card)"/>
+<circle cx="138.8" cy="61.5" r="4.5" fill="none" stroke="#e15759" stroke-width="1.6"/>
+<text x="148.8" y="51.5" font-size="12" font-weight="700" text-anchor="start" fill="#e15759">5.33% 高位平台</text>
+<circle cx="587.8" cy="316.5" r="4.5" fill="none" stroke="#e15759" stroke-width="1.6"/>
+<text x="583.8" y="340.5" font-size="12" font-weight="700" text-anchor="end" fill="#e15759">低点 3.63%</text>
+<circle cx="700.0" cy="279.0" r="4.5" fill="none" stroke="#e15759" stroke-width="1.6"/>
+<text x="700.0" y="267.0" font-size="12" font-weight="700" text-anchor="end" fill="#e15759">11月 3.88%</text>
+<circle cx="700.0" cy="74.0" r="4.5" fill="none" stroke="#59a14f" stroke-width="1.6"/>
+<text x="700.0" y="98.0" font-size="12" font-weight="700" text-anchor="end" fill="#59a14f">纳指 11月 24,479</text>
+</svg>
+          </div>
+          <p class="chart-note">降息周期把联邦基金利率月均从 5.33% 高位平台带到 2026 年 5 月低点 3.63%，纳指升至 5 月月收盘高点 26,973 点、9 月 26,861 点后回落；9–10 月政策转加息、11 月月均 3.88%，纳指随之回落——估值对政策方向的敏感度，在这一轮里看得很清楚。</p>
+          <p class="src-note">口径：日频至 2026 年 12 月 22 日、月频至 2026 年 11 月、纳指至 12 月 24 日；10 年期美债缺失值已剔除，CPI 为 BLS 未季调同比。数据来自 FRED、EIA、BLS 官方序列与 iFinD 纳指月收盘，每周一更新。仅为数据整理，非投资建议。</p>
         </div>
       </section>
       <section id="events">
@@ -1827,6 +2009,7 @@
           <li><span class="src">loveyourwallet</span> — 比特币 12 月 26 日报道（49,356 美元）</li>
           <li><span class="src">国际金融报 / devlearn</span> — 12 月 26 日芯片法案报道与梳理（法案状态与时间线）</li>
           <li><span class="src">60s API</span> — /v2/exchange-rate（12 月 26 日 08:02 快照）、/v2/gold-price（20:28 快照）、/v2/60s（12 月 26 日版，无晚间新增，20:28 拉取）</li>
+          <li><span class="src">FRED / EIA / BLS / iFinD</span> — 美国宏观快照（每周一更新）：FRED DGS10、FEDFUNDS、PAYEMS，EIA WTI 现货与原油库存，BLS CPI（CUUR0000SA0，未季调），iFinD 纳斯达克综指 IXIC.GI 月收盘；日频至 12 月 22 日、月频至 11 月、纳指至 12 月 24 日</li>
         </ul></div>
       </section>
             <footer>
