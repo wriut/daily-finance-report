@@ -264,6 +264,20 @@
         padding: 6px 10px;
       }
       .tbl-note { margin: 12px 0 0; font-size: 14px; color: var(--ink-2); line-height: 1.8; }
+      /* 汇率 · 利率 · 商品：固定列宽，说明列在卡片内换行 */
+      table.fx { table-layout: fixed; width: 100%; }
+      table.fx col.c-name { width: 25%; }
+      table.fx col.c-latest { width: 29%; }
+      table.fx col.c-note { width: 46%; }
+      table.fx td.name { white-space: normal; overflow-wrap: break-word; }
+      table.fx td.close { white-space: normal; overflow-wrap: break-word; }
+      table.fx td.chg {
+        text-align: left;
+        white-space: normal;
+        overflow-wrap: break-word;
+        font-weight: 500;
+        color: var(--ink-2);
+      }
       .summary { margin: 14px 2px 0; font-size: 15.5px; line-height: 1.9; }
 
       /* ---------- major events ---------- */
@@ -587,6 +601,10 @@
         thead th, tbody td { padding: 7px 6px; }
         thead th { white-space: normal; }
         td.name, td.chg { white-space: normal; }
+        table.fx { font-size: 13.5px; }
+        table.fx col.c-name { width: 27%; }
+        table.fx col.c-latest { width: 31%; }
+        table.fx col.c-note { width: 42%; }
         .oi { flex-direction: column; gap: 6px; }
         .oi .time { min-width: 0; }
       }
@@ -675,7 +693,7 @@
         </div>
         <div class="card">
           <h3 class="sub">汇率 · 利率 · 商品</h3>
-          <table><thead><tr><th>指标</th><th class="r">最新</th><th>涨跌 / 说明</th></tr></thead><tbody>
+          <table class="fx"><colgroup><col class="c-name" /><col class="c-latest" /><col class="c-note" /></colgroup><thead><tr><th>指标</th><th class="r">最新</th><th>涨跌 / 说明</th></tr></thead><tbody>
               <tr><td class="name">美元指数 DXY</td><td class="close num">约 106.06</td><td class="chg num">12 月 24 日，休市沿用</td></tr>
               <tr><td class="name">美债 10 年期</td><td class="close num">约 5.03%</td><td class="chg num">12 月 24 日债市提前收盘，沿用</td></tr>
               <tr><td class="name">美债 2 年期</td><td class="close num">约 4.85%</td><td class="chg num">12 月 24 日，沿用</td></tr>
